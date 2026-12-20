@@ -50,7 +50,7 @@ app.post("/api/webhooks/stripe", async (c) => {
  * Webhook CatKissFish — met a jour le statut fournisseur et le suivi colis.
  * Evenements : ORDER_STATE_UPDATE, SHIPPING_INFO_UPDATE.
  */
-app.post("/api/webhooks/catkissfish", async (c) => {
+app.post("/api/webhooks/fulfillment", async (c) => {
   const { verifyWebhook, stateLabel } = await import("./fulfillment/catkissfish");
   const { db } = await import("./database");
   const schema = await import("./database/schema");

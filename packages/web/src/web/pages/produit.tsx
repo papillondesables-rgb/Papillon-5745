@@ -75,7 +75,7 @@ export default function ProduitPage() {
               ))}
               <div className="bg-creme">
                 <img
-                  src={product.motif}
+                  src={colour === "noir" ? product.motifNoir : product.motif}
                   alt={`Motif ${product.name}`}
                   className="aspect-square w-full object-contain p-2"
                 />

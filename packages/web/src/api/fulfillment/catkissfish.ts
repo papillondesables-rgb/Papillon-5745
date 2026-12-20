@@ -30,7 +30,7 @@
  */
 
 import type { OrderLine } from "../orders-shared";
-import { findProduct } from "../catalog";
+import { findProduct, printFileFor } from "../catalog";
 
 const API_BASE = (process.env.CATKISSFISH_API_BASE ?? "https://www.catkissfish.com/website").replace(
   /\/$/,
@@ -241,7 +241,7 @@ export function buildPayload(args: {
   const designInfos = args.lines.map((line) => {
     const product = findProduct(line.slug);
     // printFile est deja une URL absolue (CDN) : CatKissFish la telecharge.
-    const printFile = product?.printFile ?? "";
+    const printFile = product ? printFileFor(product, line.colour) : "";
     const mockupUrl = `${base}/images/products/${line.slug}-${line.colour}.jpg`;
     return {
       styleCode: STYLE_CODE,

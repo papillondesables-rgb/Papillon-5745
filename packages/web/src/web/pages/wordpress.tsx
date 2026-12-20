@@ -15,7 +15,7 @@ export default function WordpressPage() {
         <p className="rise rise-3 mt-6 text-[1rem] text-graphite">
           La boutique tourne sur sa propre stack, mais le catalogue reste exportable tel quel vers
           WooCommerce : produits variables, variations taille × couleur, images et fichiers
-          d'impression CatKissFish inclus en métadonnées.
+          d'impression inclus en métadonnées.
         </p>
       </div>
 
@@ -73,9 +73,9 @@ export default function WordpressPage() {
           </div>
         )}
         <p className="mt-7 max-w-2xl text-[0.88rem] text-graphite">
-          Côté WordPress, le plugin « Catkissfish Integration for WooCommerce » lit la métadonnée
-          <span className="tabular-nums"> _catkissfish_print_file </span>
-          de chaque variation pour envoyer le bon fichier en production.
+          Chaque variation porte la métadonnée
+          <span className="tabular-nums"> _pds_print_file </span>
+          (fichier d'impression de la couleur concernée), à mapper dans le plugin de production.
         </p>
       </div>
     </Section>

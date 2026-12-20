@@ -108,14 +108,14 @@ export default function CommandePage() {
           </div>
         </div>
 
-        {(order.supplierOrderId || order.supplierStatus) && (
+        {order.supplierStatus && order.supplierStatus !== "non_configure" && order.supplierStatus !== "erreur" && (
           <div className="mt-10 flex items-start gap-3 border border-filet/70 bg-creme p-6">
             <Package className="mt-0.5 h-4 w-4 shrink-0 text-dore" strokeWidth={1.4} />
             <div className="text-[0.88rem]">
               <p>Production</p>
               <p className="mt-1 text-graphite">
-                {order.supplierOrderId
-                  ? `Dossier atelier ${order.supplierOrderId} — ${order.supplierStatus ?? "en cours"}`
+                {order.supplierStatus === "transmise"
+                  ? "Votre t-shirt est en file d'impression."
                   : `État : ${order.supplierStatus}`}
               </p>
               {order.trackingNumber && (

@@ -161,6 +161,13 @@ export default function PanierPage() {
               <Lock className="mt-0.5 h-3.5 w-3.5 shrink-0" strokeWidth={1.5} />
               Paiement traité par Stripe. Aucune donnée bancaire ne transite par ce site.
             </p>
+            <p className="mt-2 text-[0.78rem] text-graphite">
+              En payant, vous acceptez nos{" "}
+              <Link to="/cgv" className="underline underline-offset-2 hover:text-encre">
+                conditions générales de vente
+              </Link>
+              .
+            </p>
 
             {status.data && !status.data.stripe && (
               <p className="mt-3 text-[0.78rem] text-dore">

@@ -123,8 +123,8 @@ export function Footer() {
             <Link to="/livraison" className="block text-graphite hover:text-encre">
               Livraison & retours
             </Link>
-            <Link to="/wordpress" className="block text-graphite hover:text-encre">
-              Export WordPress
+            <Link to="/cgv" className="block text-graphite hover:text-encre">
+              Conditions générales de vente
             </Link>
           </div>
         </div>
@@ -167,7 +167,12 @@ export function Footer() {
       <div className="border-t border-filet/70">
         <div className="mx-auto flex max-w-[1240px] flex-col gap-2 px-6 py-6 text-[0.78rem] text-graphite sm:flex-row sm:items-center sm:justify-between lg:px-10">
           <p>© {new Date().getFullYear()} Papillons des Sables — impression à la demande</p>
-          <p>Paiement sécurisé par Stripe · Production & expédition CatKissFish</p>
+          <p>
+            Paiement sécurisé par Stripe ·{" "}
+            <Link to="/cgv" className="hover:text-encre">
+              CGV
+            </Link>
+          </p>
         </div>
       </div>
     </footer>

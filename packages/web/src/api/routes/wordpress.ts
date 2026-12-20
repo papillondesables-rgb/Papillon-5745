@@ -1,5 +1,5 @@
 import { base } from "../__core/app";
-import { PRODUCTS, SIZES, mockup } from "../catalog";
+import { PRODUCTS, SIZES, mockup, printFileFor } from "../catalog";
 
 /**
  * Compatibilite WordPress / WooCommerce.
@@ -8,7 +8,7 @@ import { PRODUCTS, SIZES, mockup } from "../catalog";
  * variable + variations) et en JSON compatible avec l'API REST WooCommerce
  * (`POST /wp-json/wc/v3/products`). On peut donc reprendre exactement le meme
  * catalogue dans une installation WordPress, et y brancher le plugin officiel
- * "Catkissfish Integration for WooCommerce" pour le fulfillment.
+ * plugin de production pour le fulfillment.
  */
 
 function euros(cents: number) {
@@ -47,7 +47,7 @@ export function productsCsv(origin: string) {
     "Attribute 2 value(s)",
     "Attribute 2 visible",
     "Attribute 2 global",
-    "Meta: _catkissfish_print_file",
+    "Meta: _pds_print_file",
   ];
 
   const rows: string[][] = [];
@@ -111,7 +111,7 @@ export function productsCsv(origin: string) {
           colour,
           "1",
           "1",
-          p.printFile,
+          printFileFor(p, colour),
         ]);
       }
     }
@@ -142,8 +142,8 @@ export function productsWooJson(origin: string) {
       { name: "Couleur", visible: true, variation: true, options: p.colours },
     ],
     meta_data: [
-      { key: "_catkissfish_print_file", value: p.printFile },
-      { key: "_catkissfish_placement", value: "front" },
+      { key: "_pds_print_file", value: p.printFile },
+      { key: "_pds_print_placement", value: "front" },
     ],
     variations: p.colours.flatMap((colour) =>
       SIZES.map((size) => ({
@@ -152,6 +152,10 @@ export function productsWooJson(origin: string) {
         attributes: [
           { name: "Taille", option: size },
           { name: "Couleur", option: colour },
+        ],
+        meta_data: [
+          { key: "_pds_print_file", value: printFileFor(p, colour) },
+          { key: "_pds_print_placement", value: "front" },
         ],
       })),
     ),

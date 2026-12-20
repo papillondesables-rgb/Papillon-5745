@@ -6,6 +6,7 @@ import Panier from "./pages/panier";
 import Commande from "./pages/commande";
 import Suivi from "./pages/suivi";
 import Atelier from "./pages/atelier";
+import Cgv from "./pages/cgv";
 import Livraison from "./pages/livraison";
 import Wordpress from "./pages/wordpress";
 import { Provider } from "./components/provider";
@@ -40,6 +41,7 @@ function App() {
           <Route path="/suivi" component={Suivi} />
           <Route path="/atelier" component={Atelier} />
           <Route path="/livraison" component={Livraison} />
+          <Route path="/cgv" component={Cgv} />
           <Route path="/wordpress" component={Wordpress} />
           <Route component={NotFound} />
         </Switch>

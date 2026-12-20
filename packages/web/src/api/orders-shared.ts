@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { COLOURS, SIZES, PRODUCTS, findProduct, shippingFor } from "./catalog";
+import { COLOURS, SIZES, PRODUCTS, findProduct, shippingFor, mockup, type Colour } from "./catalog";
 
 export const cartItemSchema = z.object({
   slug: z.string(),
@@ -29,7 +29,7 @@ export function priceCart(items: CartItem[]) {
       name: product.name,
       priceCents: product.priceCents,
       lineTotalCents: product.priceCents * item.qty,
-      image: `/images/products/${product.slug}-${item.colour}.jpg`,
+      image: mockup(product.slug, item.colour as Colour),
     });
   }
   const subtotalCents = lines.reduce((sum, l) => sum + l.lineTotalCents, 0);

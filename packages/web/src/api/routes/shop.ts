@@ -170,7 +170,6 @@ export const shop = {
       subtotalCents: current.subtotalCents,
       shippingCents: current.shippingCents,
       totalCents: current.totalCents,
-      supplierOrderId: current.supplierOrderId,
       supplierStatus: current.supplierStatus,
       trackingCarrier: carrier,
       trackingNumber: number,

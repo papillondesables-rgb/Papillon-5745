@@ -22,8 +22,8 @@ const FAQ = [
     a: "France, Belgique, Suisse, Luxembourg, Allemagne, Espagne, Italie, Pays-Bas, Portugal, Royaume-Uni, Canada et États-Unis.",
   },
   {
-    q: "Puis-je échanger ma taille ?",
-    a: "Oui, sous 14 jours après réception, sur un article non porté et non lavé. Les articles étant imprimés à l'unité, le remboursement sans défaut n'est pas possible — mais un échange de taille l'est toujours.",
+    q: "Puis-je échanger ou retourner un article ?",
+    a: "Oui. Vous disposez de 14 jours après réception pour exercer votre droit de rétractation, sur un article non porté et non lavé. Les frais de retour sont à votre charge ; le remboursement intervient sous 14 jours. Un échange de taille est aussi possible. Détails dans nos CGV.",
   },
   {
     q: "Et si l'impression est défectueuse ?",
